@@ -31,3 +31,6 @@ backend/data/
 backend/models/
 backend/config.yaml
 backend/config.prod.yaml
+
+# Golden-set labelling in progress (eval/label.py)
+eval/golden/.labelling/

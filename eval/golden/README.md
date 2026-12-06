@@ -15,4 +15,19 @@ separate file, but never adds them here and never writes reference answers witho
 - Only sittings that are indexed can be answered (see `/api/status`).
 - If a re-parse shifts turn IDs, remap by (sitting date, speaker, text offset), never regenerate.
 
-Run: `uv run python eval/run_eval.py` → tables in `eval/results/`.
+## Labelling
+
+`uv run python eval/label.py` walks `candidates.md` one question at a time: keep, edit or reject it, then judge a
+pooled set of turns (y/n). The pool is every retrieval config's top 10 plus a sample of keyword matches, shuffled,
+with rank and source hidden, so the labels don't favour the system being measured. Your answers are saved after
+every turn (`.labelling/`), so you can quit any time and pick up later. `--list` shows progress, `--only C05` does one.
+
+The labeller searches whatever index `config.yaml` points at. Label against the same index you evaluate.
+
+## Running and publishing
+
+    uv run python eval/run_eval.py     # tables + per-question JSONL in eval/results/
+    uv run python eval/publish.py      # README-ready tables from the newest run
+
+Recall is pooled: it is measured against the relevant turns the pool surfaced, not every relevant turn in
+Hansard. Say so next to the numbers.
